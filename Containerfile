@@ -1,4 +1,4 @@
-ARG DEBIAN_VERSION=13.7
+ARG DEBIAN_VERSION=13.8
 ARG UV_IMAGE=ghcr.io/astral-sh/uv:latest
 
 # hadolint ignore=DL3006
