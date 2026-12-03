@@ -12,6 +12,7 @@ ARG PYTHON_IMAGE=docker.io/gautada/python:latest
 # `install-build-deps` (already on PATH, inherited from gautada/python) adds
 # build-essential, git, pkg-config, curl, ca-certificates for this stage
 # only - none of it survives into the run stage below.
+# hadolint ignore=DL3006
 FROM ${PYTHON_IMAGE} AS build
 RUN install-build-deps
 
@@ -31,6 +32,7 @@ RUN git clone --filter=blob:none "${APP_REPOSITORY}" . \
 # virtualenv crosses the boundary via COPY --from=build. This is the whole
 # point of the split: the run stage stays exactly as small as
 # `gautada/python` itself, plus one .venv.
+# hadolint ignore=DL3006
 FROM ${PYTHON_IMAGE}
 COPY --from=build /opt/app/.venv /opt/app/.venv
 ENV PATH=/opt/app/.venv/bin:$PATH
