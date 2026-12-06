@@ -104,4 +104,5 @@ RUN chmod 0755 /usr/local/bin/install-build-deps
 # gautada/debian. That's what keeps `kubectl exec ... -- python` working
 # (the pod stays alive under s6) and keeps this image predictable as a
 # FROM target for staged builds.
-USER $USER
+# hadolint ignore=DL3002
+USER root
