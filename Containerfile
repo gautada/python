@@ -25,6 +25,7 @@ LABEL org.opencontainers.image.license="Debian Free Software Guidelines (DFSG)"
 # python3-venv - venv module, needed by some tooling built on top of uv
 # python-is-python3 - makes `python` resolve, not just `python3`
 RUN apt-get update \
+ && apt-get upgrade --yes \
  && apt-get install --yes --no-install-recommends \
             python3 python3-venv python-is-python3 \
  && apt-get clean \
